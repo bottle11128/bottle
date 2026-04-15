@@ -1,0 +1,500 @@
+<!DOCTYPE html>    
+<html lang="zh-CN">    
+<head>    
+    <meta charset="UTF-8">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">    
+    <title>⚡音乐灵魂共鸣器 | 赛博人格测试⚡</title>    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>    
+    <style>    
+        * { margin: 0; padding: 0; box-sizing: border-box; }    
+    
+        :root {    
+            --neon-red: #ff0055;    
+            --neon-blue: #00f0ff;    
+            --neon-purple: #b000ff;    
+            --neon-yellow: #ffcc00;    
+            --dark-bg: #0a0a0f;    
+            --card-bg: rgba(15, 15, 25, 0.85);    
+            --glow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(255, 0, 85, 0.3);    
+        }    
+    
+        body {    
+            font-family: 'Share Tech Mono', 'PingFang SC', 'Courier New', monospace;    
+            background: var(--dark-bg);    
+            color: #ccddee;    
+            min-height: 100vh;    
+            display: flex;    
+            justify-content: center;    
+            align-items: center;    
+            padding: 20px;    
+            position: relative;    
+            overflow-x: hidden;    
+        }    
+    
+        /* 赛博网格背景 */    
+        body::before {    
+            content: "";    
+            position: fixed;    
+            top: 0;    
+            left: 0;    
+            width: 100%;    
+            height: 100%;    
+            background-image:     
+                linear-gradient(#00f0ff20 1px, transparent 1px),    
+                linear-gradient(90deg, #00f0ff20 1px, transparent 1px);    
+            background-size: 40px 40px;    
+            pointer-events: none;    
+            z-index: 0;    
+        }    
+    
+        /* 扫描线效果 */    
+        body::after {    
+            content: "";    
+            position: fixed;    
+            top: 0;    
+            left: 0;    
+            width: 100%;    
+            height: 100%;    
+            background: linear-gradient(transparent 50%, rgba(0, 240, 255, 0.03) 50%);    
+            background-size: 100% 4px;    
+            pointer-events: none;    
+            z-index: 1;    
+            animation: scan 8s linear infinite;    
+        }    
+    
+        @keyframes scan {    
+            0% { background-position: 0 0; }    
+            100% { background-position: 0 100%; }    
+        }    
+    
+        #app {    
+            position: relative;    
+            z-index: 2;    
+            width: 100%;    
+            max-width: 750px;    
+            background: var(--card-bg);    
+            backdrop-filter: blur(8px);    
+            border: 1px solid var(--neon-blue);    
+            border-radius: 24px;    
+            padding: 30px 25px;    
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.2), inset 0 0 20px rgba(255, 0, 85, 0.1);    
+            transition: all 0.3s ease;    
+        }    
+    
+        .hidden { display: none !important; }    
+    
+        h1 {    
+            font-size: 2rem;    
+            letter-spacing: 4px;    
+            text-transform: uppercase;    
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-red));    
+            -webkit-background-clip: text;    
+            background-clip: text;    
+            color: transparent;    
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.5);    
+            margin-bottom: 12px;    
+        }    
+    
+        .glitch {    
+            animation: glitch 1s infinite;    
+        }    
+    
+        @keyframes glitch {    
+            0%, 100% { text-shadow: 2px 0 var(--neon-red), -2px 0 var(--neon-blue); }    
+            50% { text-shadow: -2px 0 var(--neon-red), 2px 0 var(--neon-blue); }    
+        }    
+    
+        .subtitle {    
+            color: #88aaff;    
+            font-size: 0.85rem;    
+            letter-spacing: 2px;    
+            border-bottom: 1px dashed var(--neon-purple);    
+            display: inline-block;    
+            padding-bottom: 5px;    
+            margin-bottom: 30px;    
+        }    
+    
+        .btn {    
+            background: transparent;    
+            border: 2px solid var(--neon-blue);    
+            color: var(--neon-blue);    
+            padding: 12px 32px;    
+            font-size: 1.2rem;    
+            font-weight: bold;    
+            font-family: monospace;    
+            cursor: pointer;    
+            transition: all 0.2s ease;    
+            border-radius: 0;    
+            margin-top: 20px;    
+            letter-spacing: 2px;    
+            backdrop-filter: blur(4px);    
+        }    
+    
+        .btn:hover {    
+            background: var(--neon-blue);    
+            color: #000;    
+            box-shadow: 0 0 20px var(--neon-blue);    
+            border-color: var(--neon-blue);    
+        }    
+    
+        /* 进度条 */    
+        .progress-container {    
+            width: 100%;    
+            background: #1a1a2a;    
+            height: 4px;    
+            margin-bottom: 25px;    
+            border-radius: 2px;    
+        }    
+    
+        .progress-bar {    
+            height: 4px;    
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-red));    
+            width: 0%;    
+            transition: width 0.3s ease;    
+            border-radius: 2px;    
+            box-shadow: 0 0 8px var(--neon-blue);    
+        }    
+    
+        .progress-text {    
+            font-size: 0.8rem;    
+            color: var(--neon-blue);    
+            text-align: right;    
+            margin-bottom: 8px;    
+            font-family: monospace;    
+        }    
+    
+        #question-text {    
+            font-size: 1.3rem;    
+            margin: 20px 0;    
+            line-height: 1.5;    
+            border-left: 4px solid var(--neon-red);    
+            padding-left: 18px;    
+            font-weight: bold;    
+        }    
+    
+        .option-btn {    
+            display: block;    
+            width: 100%;    
+            padding: 14px 18px;    
+            margin: 10px 0;    
+            background: rgba(20, 20, 35, 0.8);    
+            border: 1px solid #334;    
+            color: #bbddff;    
+            text-align: left;    
+            cursor: pointer;    
+            transition: all 0.2s;    
+            font-family: monospace;    
+            font-size: 0.95rem;    
+            backdrop-filter: blur(2px);    
+        }    
+    
+        .option-btn:hover {    
+            border-color: var(--neon-blue);    
+            background: rgba(0, 240, 255, 0.15);    
+            transform: translateX(6px);    
+            box-shadow: -4px 0 0 var(--neon-blue);    
+        }    
+    
+        /* 结果页样式 */    
+        .result-header {    
+            color: var(--neon-yellow);    
+            font-size: 0.9rem;    
+            letter-spacing: 3px;    
+        }    
+    
+        .musician-name {    
+            font-size: 2.5rem;    
+            background: linear-gradient(135deg, var(--neon-red), var(--neon-purple));    
+            -webkit-background-clip: text;    
+            background-clip: text;    
+            color: transparent;    
+            font-weight: 900;    
+            margin: 10px 0;    
+            text-transform: uppercase;    
+        }    
+    
+        .analysis {    
+            text-align: justify;    
+            background: rgba(0, 0, 0, 0.6);    
+            padding: 20px;    
+            border-radius: 12px;    
+            margin: 20px 0;    
+            border: 1px solid var(--neon-purple);    
+            font-size: 0.95rem;    
+            line-height: 1.7;    
+            color: #ccddff;    
+        }    
+    
+        .radar-container {    
+            background: rgba(0, 0, 0, 0.5);    
+            border-radius: 16px;    
+            padding: 15px;    
+            margin: 20px 0;    
+            border: 1px solid var(--neon-blue);    
+        }    
+    
+        canvas {    
+            max-height: 300px;    
+            width: 100% !important;    
+            margin: 0 auto;    
+        }    
+    
+        .dimension-labels {    
+            display: flex;    
+            flex-wrap: wrap;    
+            justify-content: center;    
+            gap: 12px;    
+            margin-top: 10px;    
+            font-size: 0.7rem;    
+            color: #88aaff;    
+        }    
+    
+        .dimension-labels span {    
+            background: #111122;    
+            padding: 2px 8px;    
+            border-radius: 12px;    
+            border-left: 2px solid var(--neon-blue);    
+        }    
+    
+        footer {    
+            margin-top: 20px;    
+            font-size: 0.65rem;    
+            text-align: center;    
+            color: #336;    
+            border-top: 1px dashed #226;    
+            padding-top: 15px;    
+        }    
+    
+        @media (max-width: 550px) {    
+            #app { padding: 20px 15px; }    
+            .musician-name { font-size: 1.8rem; }    
+            #question-text { font-size: 1.1rem; }    
+        }    
+    </style>    
+</head>    
+<body>    
+    
+<div id="app">    
+    <div id="start-page">    
+        <h1 class="glitch">⚡ 音乐灵魂共鸣器 ⚡</h1>    
+        <p class="subtitle">>> 赛博人格协议 v2.0 <<</p>    
+        <p style="margin: 20px 0; font-size: 0.9rem;">25道神经链路测试 — 解锁你的灵魂镜像音乐体</p>    
+        <button class="btn" onclick="startTest()">◢ 开始剖析自我 ◣</button>    
+        <footer>基于六维人格算法 | 赛博美学界面</footer>    
+    </div>    
+    
+    <div id="quiz-page" class="hidden">    
+        <div class="progress-text" id="progress-text">[00/25]</div>    
+        <div class="progress-container"><div class="progress-bar" id="progress-bar"></div></div>    
+        <div id="question-text">加载中...</div>    
+        <div id="options-container"></div>    
+    </div>    
+    
+    <div id="result-page" class="hidden">    
+        <div class="result-header">◈ 灵魂镜像锁定 ◈</div>    
+        <div class="musician-name" id="match-name">——</div>    
+        <div class="radar-container">    
+            <canvas id="radarChart" width="400" height="300"></canvas>    
+            <div class="dimension-labels">    
+                <span>IE·入世/内省</span> <span>SA·共情/利己</span> <span>MC·具象/抽象</span>    
+                <span>HO·秩序/混沌</span> <span>DP·狂热/虚无</span> <span>RF·修饰/粗粝</span>    
+            </div>    
+        </div>    
+        <div class="analysis" id="match-analysis"></div>    
+        <button class="btn" onclick="resetTest()">⟳ 重新测试 ⟳</button>    
+    </div>    
+</div>    
+    
+<script>    
+    // ---------- 扩展至300~400字的深度人格档案 ----------    
+    const musicians = [    
+        { name: "KANYE WEST", coords: { IE: -8, SA: 10, MC: 4, HO: 9, DP: -8, RF: -6 },     
+          desc: "【心理利己主义与破坏性创造】\n你测出Kanye，说明你的人格底层埋藏着强烈的自恋驱动与去中心化冲动。你不是一个追随者，你对任何既定的审美秩序都抱有本能的怀疑——甚至是一种生理性的厌恶。你认为平庸是最大的原罪，而打破规则的快感远大于遵守它带来的安全感。\n\n在创作维度上，你擅长将狂妄包装成一种行为艺术。你可能情绪起伏剧烈，常常被人误解为「疯子」，但对你而言，那只是对绝对真理的偏执追求。你不甘心只做参与者，你渴望成为定义时代的造物主。你的痛苦通常来自于才华与世俗期待的错位，但你永远不会承认自己错了。\n\n人际层面，你吸引那些崇拜力量与偏执的人，也会劝退追求平稳的灵魂。你的人生就像一场永不停止的采样实验，把一切权威打碎重组，然后烙上自己的名字。即便孤独，你也享受这种高处不胜寒的眩晕感。" },    
+        { name: "NAS", coords: { IE: -4, SA: 3, MC: -9, HO: -6, DP: -2, RF: 7 },     
+          desc: "【街头诗人 · 具象解剖者】\n你是那种习惯在混乱中提炼真实的人。与追求抽象的艺术家不同，你更迷恋现实的纹理——水泥地上的裂缝、凌晨街头的对话、未被修饰的贫穷与尊严。你的灵魂里住着一个用韵脚写新闻报道的记者，冷静、精准，带着一种近乎冷酷的诚实。\n\n你相信细节的力量，宏大叙事在你看来往往空洞。你的表达稳健、叙事性强，总是扎根于自身的成长环境与阶层反思。你不喜欢花哨的技巧，更看重「说了什么」而非「怎么说的」。你的共情方式是克制的：不是泛滥的泪水，而是手术刀般的剖析。\n\n在面对复杂问题时，你习惯后退一步，用旁观者的视角重建逻辑。你身上有一种老派的气质，尊重根源，敬畏真实。你最大的魅力在于：即便身处泥潭，也能把泥潭写成史诗。你不需要别人的拯救，你靠自己的叙事获得自由。" },    
+        { name: "KENDRICK LAMAR", coords: { IE: 2, SA: -5, MC: 6, HO: -4, DP: -4, RF: 3 },     
+          desc: "【背负十字架的先知 · 道德迷宫中的探索者】\n你的灵魂带有一种深刻的负罪感与救赎欲。你不是那种轻易快乐的人，你总是能感知到系统性的苦难、种族或阶层的不公，并将这些重担内化成自己的创作命题。你习惯用复杂的隐喻、多视角叙事和戏剧化的结构去探讨人性中的善与恶。\n\n你对自己极其严苛，经常陷入自我怀疑与道德审判。你的表达不是宣泄，而是一场又一场的内心法庭辩论。你擅长在脆弱与强悍之间切换：上一秒还是街头幸存者，下一秒就成了忏悔的诗人。你的共情能力极强，但你不会沉溺其中，而是试图从中抽离出普世的寓言。\n\n在人际关系中，你是矛盾的：渴望被理解，又害怕被看透。你的一生都在对抗两种声音：环境的暴力与内心的良知。对你而言，艺术不是逃避现实的工具，而是直面伤口的镊子。你注定无法轻松，但你的深刻会吸引那些同样在寻找答案的人。" },    
+        { name: "蛋堡 SOFT LIPA", coords: { IE: 6, SA: -3, MC: -7, HO: -2, DP: 4, RF: -3 },     
+          desc: "【都会 chill 观察者 · 日常诗意的捕捉者】\n你的灵魂节奏是松散而慵懒的。在这个加速时代，你固执地保留着自己的BPM——不急不躁，像在月光下散步。你有一种将平凡日常点石成金的能力：下雨天的窗景、便利店的灯光、深夜一根没抽完的烟，都能成为你内心独白的画布。\n\n你对外界的喧嚣保持礼貌的距离，不是冷漠，而是觉得大多数争执不值得你破坏内心的平静。你的表达是内省且温柔的，带着一种湿润的空气感。你不在乎是否被主流认可，你只在乎自己的表达是否足够「真」。你讨厌用力过猛的东西，也讨厌刻意深刻。\n\n你的创作更像是私人日记，只不过恰好押韵。你喜欢把情绪藏在具象的画面背后，让听众自己去感受。你骨子里是一个浪漫的现实主义者：承认生活有诸多不堪，但仍能在夹缝中找到美。你像一杯加了冰的美式，初尝微苦，回味却干净悠长。你不会成为时代的号角，但你会成为无数失眠灵魂的耳机。" },    
+        { name: "RADIOHEAD", coords: { IE: 10, SA: 2, MC: 9, HO: 6, DP: 9, RF: -5 },     
+          desc: "【数字时代的异乡人 · 存在主义焦虑者】\n你是一个清醒的局外人。你总是能敏锐地察觉现代社会中的异化感——科技越发达，人心越孤独。你的思维偏向抽象与哲学化，你时常思考「存在的意义」，并倾向于得出虚无的结论。但这并非颓废，而是一种诚实的面对。\n\n你喜欢复杂、幽暗、充满回响的表达方式。和谐的三和弦对你来说太单薄，你需要噪音、不和谐音、电子脉冲来描绘内心的扭曲图景。你的情绪常常处于一种克制的崩溃边缘：表面平静，底下暗流涌动。你习惯向内挖掘，外部世界对你的干扰很大，所以你经常需要躲进自己的精神掩体。\n\n你的孤独不是病症，而是一种抵抗世界异化的保护色。你不太合群，也不太愿意迎合世俗的成功标准。在你的价值观里，真诚比正确更重要，探索比答案更重要。你吸引那些同样敏感、聪明且带着淡淡忧伤的灵魂。你的艺术就像一面镜子，照出这个时代所有人的焦虑与疏离。" },    
+        { name: "BOB DYLAN", coords: { IE: 5, SA: -2, MC: 8, HO: 5, DP: 3, RF: 9 },     
+          desc: "【流浪的游吟诗人 · 拒绝被定义的悖论者】\n你身上有一种老派的流浪气质与反叛基因。你对权威和标签有天生的反感，哪怕是最忠实的追随者，也无法真正拥有你。你总是在变化，总是在逃离，总是在打破别人对你的期待。你的表达粗粝、直接，带着沙哑的生命力，不屑于抛光打磨。\n\n你的思想维度偏向抽象与诗意，习惯用隐喻来谈论时代。你看似玩世不恭，实则对正义与自由有极深的执念。你善于用简单的和弦承载复杂的政治讽刺，用民谣的躯壳装进摇滚的灵魂。你是一个无法被归类的矛盾体：既是抗议者，又是隐士；既渴望被听见，又厌恶被消费。\n\n在人际关系中，你常常让人又爱又恨。你的忠诚度体现在对理想的坚持，而非对具体人的依恋。你一生都在路上，永远在随风飘荡。你吸引那些渴望自由但又不敢真正迈出脚步的人，你是他们精神上的替身。你的艺术之所以不朽，是因为你始终站在体制的边缘，用沙哑的喉咙唱出时代的真相。" },    
+        { name: "THE BEATLES", coords: { IE: -7, SA: -8, MC: 2, HO: -7, DP: -7, RF: -5 },     
+          desc: "【爱与和平的构建者 · 理想主义的集体灵魂】\n你的内核是温暖、明亮且充满协作精神的。你相信音乐（或任何艺术）拥有改变人心的力量，你渴望通过作品传递善意与连接。你不是那种孤僻的天才，你更享受在集体碰撞中找到火花。对你而言，「我们」比「我」更重要。\n\n你擅长捕捉那些普世的、让人快乐或感动的旋律。你的审美偏向和谐、工整，追求一种「刚刚好」的平衡。你厌恶极端与撕裂，总是试图在矛盾中寻找调和的可能。你身上有一种温柔的理想主义，你觉得世界虽然不完美，但可以通过创造让它变得更好一点。\n\n你的共情能力极强，能轻松融入不同的人群，但也因此容易失去自我的边界。你有时候会为了集体和谐而压抑自己的真实需求。你渴望被爱，也毫不吝啬给予爱。你的人生像一场永不落幕的夏日派对，吸引着所有向往阳光的人。你的艺术是入世的、亲民的，但背后依然隐藏着深刻的思考——只是你选择用糖衣包裹药丸。" },    
+        { name: "KURT COBAIN", coords: { IE: 8, SA: 5, MC: 3, HO: 10, DP: 10, RF: 10 },     
+          desc: "【撕裂的涅槃者 · 纯粹燃烧的悲剧天才】\n你的灵魂底色是一种极致的敏感与愤怒的混合体。你对虚伪、商业和刻板秩序有着生理性的厌恶。你的情绪阈值极低，爱恨分明，宁可玉碎不求瓦全。你的表达方式原始、暴力，带着摧毁一切伪装的冲动。\n\n你的虚无主义倾向很重，你经常觉得一切都没有意义，但你又无法停止创作，因为创作是你唯一能证明自己「活着」的方式。你既渴望被理解，又恐惧被商业体系收编。你的艺术不是一种职业选择，而是一种生存本能，一种呕吐式的宣泄。\n\n在人际关系中，你极端挑剔，你的世界非黑即白，没有灰色地带。你吸引那些同样受伤、边缘、不被理解的灵魂，但你往往也无法承载他们的期待。你的一生就像一颗燃烧太快太亮的流星，短暂而刺目。你的魅力在于那种「不讨好」的决绝。即便毁灭，你也要按照自己的方式毁灭。你的艺术提醒着每一个人：在光滑的现代性表皮之下，依然存在着撕心裂肺的痛苦。" },    
+        { name: "周杰伦", coords: { IE: -6, SA: 6, MC: -6, HO: -9, DP: -6, RF: -9 },     
+          desc: "【秩序王者 · 流行帝国的构建大师】\n你有一种将复杂才华转化为大众审美的惊人能力。你极其聪明，不仅精通技艺，更深谙人性与市场的底层逻辑。你骄傲且自信，不喜欢被人指挥，你更享受掌控全局、定义规则的感觉。你的创作习惯带有强烈的秩序感：即便是天马行空的想象，最终也会被严丝合缝地纳入你的框架。\n\n你骨子里有一种传统的、甚至有些大男子主义的责任感。你希望照顾到身边所有人，建立属于自己的帝国——无论是事业版图还是家庭。你的表达兼具浪漫与中二，你能把古典、R&B、中国风等多种元素融合成独一无二的个人标签。\n\n你的竞争意识很强，不允许自己输。你的不服输驱动你不断进化，但有时也会让你陷入固执。你不太喜欢表露内心深处的脆弱，更愿意用酷酷的外表来掩饰。你吸引那些欣赏才华与掌控力的人，也容易吸引渴望被保护的人。你的艺术像一座精心设计的游乐园，每个人都能在里面找到乐趣，但只有你知道所有机关的位置。" },    
+        { name: "李志", coords: { IE: 4, SA: 2, MC: -8, HO: 4, DP: 7, RF: 8 },     
+          desc: "【清醒的痛苦者 · 粗糙真实的批判者】\n你是一个无法被驯服的灵魂。你对生活有着清醒且悲观的认识，但你拒绝麻木。你宁愿痛苦地真实，也不要虚假的快乐。你的表达粗粝、直接，甚至带着些许冒犯性，但你不在乎——你认为真诚比礼貌重要一万倍。\n\n你的思维偏向具象与叙事，你喜欢讲述具体的故事、具体的地点、具体的人。你的情绪是灰色的，不是那种绝望的黑，而是阴天那种持续的、沉甸甸的压抑。你的虚无感来自于理想与现实的巨大落差，你知道很多事情无法改变，但你还是要说，因为不说会更难受。\n\n你的性格里有强烈的自毁倾向，但同时也保持着惊人的韧性。你不太合群，你讨厌圈子文化和虚伪的社交。你吸引那些同样在生活中挣扎、不愿意妥协的倔强灵魂。你的艺术就像一把钝刀，割得人生疼，但能让人感觉到自己还活着。你的人生信条或许是：与其跪着生，不如站着死。即便最后什么也改变不了，至少你真诚地抵抗过。" },    
+        { name: "罗大佑", coords: { IE: -3, SA: -7, MC: 5, HO: -8, DP: -1, RF: 2 },     
+          desc: "【时代的良心 · 文人批判者】\n你的灵魂深处有一种厚重的历史感与知识分子式的责任感。你不会沉溺于个人的小情小爱，你的目光总是投向更宏大的社会图景与时代变迁。你习惯用锐利的目光审视当下，并用作品记录下那些被掩盖的真相。\n\n你的表达是深刻且带有教化意味的，你不介意被称为「良心」，甚至把这当作一种使命。你的旋律往往简单，但歌词如刀，每一句都经过千锤百炼。你的情感是克制的、内敛的，不喜欢直白的宣泄，更倾向于用象征与隐喻来传递批判。\n\n你的性格中有一种固执的理想主义，即便现实一次次让你失望，你依然不会放下手中的笔。你不太追求流行，你知道你的受众是那些同样关心时代命运的人。你吸引的是思考者、知识分子和那些不愿随波逐流的灵魂。你的艺术不仅是娱乐，更是一种历史见证。在你的世界里，创作者首先是公民，其次才是艺术家。你的一生都在追问：这个时代会好吗？而你本身，就是答案的一部分。" },    
+        { name: "窦唯", coords: { IE: 10, SA: 8, MC: 10, HO: 3, DP: 6, RF: -6 },     
+          desc: "【精神极简主义者 · 无界的抽象行者】\n你已经完全脱离了世俗的评价体系。对你而言，名利、流量、甚至语言的沟通都显得多余。你追求的是精神上的绝对自由，一种大象无形的境界。你的表达早已超越歌词与旋律，变成纯粹的声响、氛围与气韵。\n\n你的思维极度抽象，你不太关心具体的事件，更关注宇宙运行的规律与内心的禅意。你的性格趋向于出世，你主动选择边缘化，因为你觉得主流是一种噪音。你不屑于解释自己的作品，你觉得「听懂的自然懂，不懂的无需多言」。\n\n你的孤独是全方位的，但你乐在其中。你不需要外界的认可来确认自己的价值。你的艺术是一种修行，一种向内探索的旅程。你吸引那些同样对物质世界感到疲惫、渴望精神慰藉的人。你像一座孤岛，岛上没有现代文明的痕迹，只有风声、水流和纯粹的感知。你的存在本身就在提醒世人：当物质极大丰富时，精神的空洞有多么可怕。" },    
+        { name: "DAVID BOWIE", coords: { IE: -2, SA: 7, MC: 8, HO: 7, DP: -5, RF: -6 },     
+          desc: "【无限重塑的变色龙 · 先锋美学家】\n你的本质是变化本身。你拒绝被任何标签固定，无论是性别、流派还是身份。你的一生就是一场持续的舞台表演，你既是演员也是导演。你觉得无聊是最大的敌人，所以你总是在打破、重塑、再打破。\n\n你的思维跳跃且充满想象力，你能把看似毫不相干的元素——太空、戏剧、摇滚、时尚——搅拌成独特的艺术鸡尾酒。你的性格里有一种表演型人格的倾向，你享受成为焦点，享受别人猜不透你的感觉。你既入世又出世：你深谙流行文化的规则，但又总是站在规则之外。\n\n你的情感是复杂的，你渴望亲密关系，但又害怕被束缚。你善于包装自己，把你的脆弱也变成一种美学符号。你吸引所有追求个性、拒绝平庸的灵魂。你的艺术像一面多棱镜，每个人都能从中看到不同的色彩。你的一生都在告诉世界：你可以成为任何你想成为的人，唯一的限制是你的想象力。" },    
+        { name: "MICHAEL JACKSON", coords: { IE: -9, SA: -6, MC: -4, HO: -10, DP: -9, RF: -10 },     
+          desc: "【完美主义的王者 · 渴望爱的脆弱巨人】\n你的灵魂是极致的矛盾体：在舞台上掌控一切，在私下却极度敏感不安。你对完美有着近乎变态的苛求，每一个节奏、每一个舞步都必须精准到毫厘。你的秩序感极强，无法容忍混乱与敷衍。\n\n你的内核其实是一个渴望被爱的小孩。你的所有创作，本质上都是在呼唤爱、传播爱，或者弥补爱的缺失。你的利他倾向明显，你希望通过自己的才华让世界变得更好，哪怕只是让观众快乐几个小时。你的表达是极具工业美感的，华丽、精致、无懈可击。\n\n你的性格里有强烈的控制欲，但这源于不安全感。你害怕被背叛，所以筑起高墙；你又害怕孤独，所以渴望连接。你吸引的是那些同样追求卓越、对细节敏感的人，也吸引那些想要被保护的人。你的艺术像一座宏伟的水晶宫殿，璀璨夺目，但内部充满了回音与孤独。你的一生都在证明：王者与孩子，可以是同一个人。" },    
+        { name: "TAYLOR SWIFT", coords: { IE: -8, SA: 4, MC: -8, HO: -9, DP: -6, RF: -8 },     
+          desc: "【叙事秩序的掌控者 · 聪明的反击女王】\n你是那种将个人经历转化为时代共鸣的顶级策略家。你极其聪明，情商与智商双高，你懂得如何利用叙事建立自己的王国。你的创作习惯带有强烈的秩序感：你擅长把自己的生活分段、编码，然后编织成让无数人代入的剧本。\n\n你的性格里有极强的韧性，你擅长从挫折中吸取养分，并把攻击你的子弹变成你加冕的礼花。你毫不掩饰你的野心，你不仅要成功，还要成功得让人心服口服。你的表达是入世的、流行的，但你总能在这个框架内注入真诚的细节。\n\n你的竞争意识极强，你喜欢记笔记——谁帮助过你，谁伤害过你，你心里都有一本账。你吸引那些重视叙事、热爱细节、同样在寻找群体认同的人。你的艺术像一本精心编排的相册，每一张照片都有故事，每一个故事都有回响。你的人生哲学可能是：你可以不喜欢我，但你无法忽视我。" },    
+        { name: "王菲", coords: { IE: 9, SA: 9, MC: 7, HO: 8, DP: 5, RF: -4 },     
+          desc: "【冷调自由魂 · 随心所欲的出世者】\n你的灵魂底色是一种极致的「冷」。你对世间大多数的热闹和争执都不感兴趣，你觉得那些都是噪音。你的座右铭可能是「关你什么事」和「关我什么事」。你的表达空灵、慵懒，带着一种不食人间烟火的仙气。\n\n你的思维偏向抽象与跳跃，你不太喜欢逻辑严密的叙述，更爱意识流的、直觉式的表达。你的性格里有一种天然的疏离感，即便身处人群，你也像在另一个次元。你不在乎别人怎么看你，你只在乎自己是否舒服。你极少解释自己，你觉得懂的人自然懂。\n\n你的共情能力其实很强，但你选择用冷漠来保护自己。你害怕陷入复杂的情感纠葛，所以总是先一步抽离。你吸引那些向往自由、厌倦束缚、喜欢独处的灵魂。你的艺术像山顶的雪水，清澈、冰冷、缓慢流淌。你不是那种给人温暖的艺术家，而是那种让人清醒的艺术家。你的一生都在实践一种理想：用最小程度的社交，换取最大程度的自由。" }    
+    ];    
+    
+    // 25道题（保持原样，只展示结构）    
+    const questions = [    
+        { q: "1. 当你打算创作一件作品时，你的首要目标是？", options: [{ text: "表达最真实的自我，甚至是阴暗面", scores: { IE: 1, SA: 2 } }, { text: "改变世界，探讨社会不公与宏大叙事", scores: { IE: -2, SA: -2 } }, { text: "追求极致的和谐、旋律美与听觉享受", scores: { HO: -2, RF: -2 } }, { text: "实验性的突破，打破现有的所有规则", scores: { HO: 2, MC: 2 } }] },    
+        { q: "2. 假如你正在一个完全漆黑的房间创作，最希望听到？", options: [{ text: "暴雨拍打窗户的破碎声", scores: { RF: 2, DP: 1 } }, { text: "远处城市均匀的低频嗡鸣", scores: { RF: -2, IE: 1 } }, { text: "充满律动感的街头篮球声", scores: { IE: -2, SA: 1 } }, { text: "绝对的寂静，只有自己的呼吸", scores: { IE: 2, MC: 1 } }] },    
+        { q: "3. 你如何看待“流行”？", options: [{ text: "流行是商业的毒药，我只做硬核的内容", scores: { RF: 2, SA: 1 } }, { text: "流行是我的工具，我要用它来传播思想", scores: { IE: -2, HO: -1 } }, { text: "我就是流行的定义者，我走在所有人前面", scores: { SA: 2, DP: -2 } }, { text: "顺其自然，好听的东西自然会流行", scores: { IE: 1, HO: 1 } }] },    
+        { q: "4. 看到一张被撕碎的旧照片，你的第一反应是？", options: [{ text: "遗憾：它原本完整的构图被破坏了", scores: { HO: -2, MC: -1 } }, { text: "兴奋：这种残缺感本身就是一种艺术", scores: { HO: 2, RF: 1 } }, { text: "思考：撕掉它的人当时是什么心境？", scores: { SA: -2, MC: 1 } }, { text: "无感：旧的东西就该被清理掉", scores: { SA: 2, DP: -1 } }] },    
+        { q: "5. 你的房间风格通常趋向于？", options: [{ text: "极简、冷淡、东西必须在原位", scores: { HO: -2, RF: -2 } }, { text: "杂乱但有某种只有我懂的逻辑", scores: { HO: 2, MC: 1 } }, { text: "挂满了海报，极具个人色彩", scores: { SA: 2, MC: -1 } }, { text: "随意、舒适，充满了生活烟火气", scores: { SA: -2, RF: 1 } }] },    
+        { q: "6. 当面临争议或被误解时，你的态度是？", options: [{ text: "保持沉默，用后续的作品说话", scores: { IE: 2, HO: -1 } }, { text: "针锋相对，直接猛烈回击", scores: { SA: 2, DP: -2 } }, { text: "并不在意，觉得没人能真正理解我", scores: { IE: 2, DP: 2 } }, { text: "幽默化解，或者化争议为流量", scores: { IE: -2, MC: -1 } }] },    
+        { q: "7. 你认为一个天才最大的痛苦是？", options: [{ text: "超前的想法不被同时代的人理解", scores: { MC: 2, DP: 1 } }, { text: "在商业成功和艺术纯粹间做选择", scores: { SA: 2, RF: -1 } }, { text: "发现自己即便再努力也无法达到完美", scores: { HO: -2, DP: 2 } }, { text: "无法摆脱与生俱来的孤独感", scores: { IE: 3, RF: 1 } }] },    
+        { q: "8. 在团队协作中，你扮演的角色通常是？", options: [{ text: "绝对的灵魂核心，主导一切方向", scores: { SA: 2, HO: -1 } }, { text: "忠诚的伙伴，追求集体的火花", scores: { SA: -2, IE: -2 } }, { text: "独行侠，偶尔合作但更爱独处", scores: { IE: 2, SA: 1 } }, { text: "粘合剂，平衡各种极端的情绪", scores: { SA: -2, HO: -1 } }] },    
+        { q: "9. 你觉得“真实”意味着什么？", options: [{ text: "敢于展示伤疤和贫穷", scores: { RF: 3, MC: -1 } }, { text: "忠于内心，哪怕每天都在变", scores: { HO: 2, SA: 1 } }, { text: "说话算话，遵守原则", scores: { HO: -2, SA: -1 } }, { text: "坦然接受人性的虚无与荒诞", scores: { DP: 2, IE: 1 } }] },    
+        { q: "10. 如果你被邀请去一个奢华晚宴，你会？", options: [{ text: "穿得最显眼，成为全场焦点", scores: { IE: -2, SA: 2 } }, { text: "穿件卫衣就去，格格不入但很酷", scores: { HO: 2, RF: 2 } }, { text: "表现得优雅得体，谈吐不凡", scores: { HO: -2, RF: -2 } }, { text: "根本不想去，只想待在家里", scores: { IE: 2, DP: 1 } }] },    
+        { q: "11. 哪种情绪最常驱动你进行深度思考？", options: [{ text: "愤怒与不甘心", scores: { DP: -2, SA: 1 } }, { text: "孤独与自我怀疑", scores: { DP: 2, IE: 2 } }, { text: "对世界大爱的向往", scores: { SA: -3, IE: -1 } }, { text: "对日常细微情感的捕捉", scores: { MC: -2, RF: -1 } }] },    
+        { q: "12. 当你身处低谷，你会听什么样的歌？", options: [{ text: "极具攻击性的音乐，找回斗志", scores: { DP: -2, RF: 1 } }, { text: "悲伤到极致的旋律，彻底宣泄", scores: { DP: 2, MC: 1 } }, { text: "节奏轻快平稳，像散步一样解压", scores: { RF: -1, HO: -1 } }, { text: "充满希望和神性的赞歌", scores: { SA: -2, MC: 2 } }] },    
+        { q: "13. 你最向往的居住环境是？", options: [{ text: "繁华喧嚣的大都市顶层公寓", scores: { IE: -2, SA: 2 } }, { text: "充满烟火气的旧街区弄堂", scores: { MC: -2, RF: 2 } }, { text: "远离尘嚣的自然荒野或海边", scores: { IE: 2, DP: 1 } }, { text: "充满文化底蕴的历史名城", scores: { HO: -1, MC: 1 } }] },    
+        { q: "14. 你的闲暇时光通常如何度过？", options: [{ text: "参加派对，与朋友聚会", scores: { IE: -3, DP: -1 } }, { text: "读书、看电影，深度思考", scores: { IE: 1, MC: 1 } }, { text: "打磨某项技术或折腾设备", scores: { HO: -2, RF: -1 } }, { text: "漫无目的地游荡或散步", scores: { HO: 2, RF: 1 } }] },    
+        { q: "15. 对你影响最大的艺术形式（除音乐外）是？", options: [{ text: "电影与视觉实验艺术", scores: { MC: 1, RF: -1 } }, { text: "诗歌、文学与哲学", scores: { IE: 2, MC: 2 } }, { text: "潮流设计与建筑美学", scores: { HO: -2, SA: 1 } }, { text: "写实的新闻纪实摄影", scores: { MC: -2, RF: 2 } }] },    
+        { q: "16. 为你的专辑设计封面，你倾向哪种风格？", options: [{ text: "视觉冲击力极强的个人肖像", scores: { SA: 2, DP: -1 } }, { text: "模糊、失焦的抽象色块", scores: { MC: 3, HO: 2 } }, { text: "极其平衡的工业几何图", scores: { HO: -3, RF: -2 } }, { text: "没有任何修饰的街头抓拍", scores: { MC: -2, RF: 3 } }] },    
+        { q: "17. 创作中，你对“技术与工具”的态度是？", options: [{ text: "追求最前沿设备，迭代技术边界", scores: { RF: -3, SA: 1 } }, { text: "工具不重要，甚至偏爱破旧的粗粝感", scores: { RF: 3, HO: 1 } }, { text: "基础工具即可，核心在思想传达", scores: { IE: 1, MC: 2 } }, { text: "这是构建秩序的过程，必须严丝合缝", scores: { HO: -3, MC: -1 } }] },    
+        { q: "18. 你如何看待音乐中的“走音或杂音”？", options: [{ text: "无法容忍，是专业度不够的表现", scores: { RF: -3, HO: -2 } }, { text: "是艺术的一部分，是灵魂最真实的颤动", scores: { RF: 3, HO: 2 } }, { text: "偶尔的瑕疵能增加人文关怀的温度", scores: { SA: -2, MC: -1 } }, { text: "如果它符合某种抽象审美，那就是好的", scores: { MC: 2, IE: 1 } }] },    
+        { q: "19. 听到一首神作，你的第一反应是？", options: [{ text: "它的编曲怎么做的？结构怎样？", scores: { HO: -2, RF: -1 } }, { text: "这首歌的情感完全击中了我", scores: { SA: -2, DP: -1 } }, { text: "我能不能做出比这更牛的？", scores: { SA: 3, DP: -1 } }, { text: "让我想起了一段尘封的孤独记忆", scores: { IE: 2, DP: 1 } }] },    
+        { q: "20. 如果生命只剩24小时，你会选择？", options: [{ text: "举办一场盛大的告别狂欢", scores: { IE: -3, DP: -1 } }, { text: "独自一人安静地看最后一次日落", scores: { IE: 3, DP: 2 } }, { text: "确保所有的作品遗产处理妥当", scores: { HO: -3, SA: 1 } }, { text: "回到家乡，吃一顿熟悉的饭", scores: { RF: 2, SA: -2 } }] },    
+        { q: "21. 如果让你选择一种永恒的状态，你选？", options: [{ text: "永远走在时代前沿，不断进化", scores: { SA: 2, DP: -1 } }, { text: "彻底隐匿于人群，不再被定义", scores: { IE: 3, MC: 2 } }, { text: "成为时代的符号，被后世铭记", scores: { HO: -2, IE: -2 } }, { text: "回归自然，做纯粹的生命个体", scores: { RF: 2, SA: -2 } }] },    
+        { q: "22. 你认为“自由”的定义是？", options: [{ text: "拥有绝对的资源去实现任何野心", scores: { SA: 2, IE: -1 } }, { text: "没有任何规则和审美能束缚我", scores: { HO: 3, MC: 1 } }, { text: "财务和时间独立，过最简单的生活", scores: { IE: 2, RF: 2 } }, { text: "能保护想保护的人，改变想改变的事", scores: { SA: -2, HO: -1 } }] },    
+        { q: "23. 你的梦境通常是怎样的？", options: [{ text: "逻辑缜密，像在看一场电影", scores: { MC: -2, HO: -2 } }, { text: "光怪陆离，充满不可名状的情绪", scores: { MC: 3, HO: 2 } }, { text: "充满了对抗、征服和英雄主义", scores: { SA: 2, DP: -2 } }, { text: "平凡琐碎，分不清现实与虚幻", scores: { RF: 2, IE: 1 } }] },    
+        { q: "24. 你如何处理过去的伤痛？", options: [{ text: "写进作品里，反复咀嚼直到消散", scores: { IE: 2, DP: 2 } }, { text: "埋在心底，转化为反击的动力", scores: { SA: 2, DP: -2 } }, { text: "坦然接受，视作生命的一部分", scores: { SA: -2, HO: -1 } }, { text: "用当下的刺激和狂热掩盖它", scores: { IE: -2, HO: 2 } }] },    
+        { q: "25. 如果你的生命是一段旋律，它最可能是？", options: [{ text: "充满爆发力与极强控制感的交响乐", scores: { HO: -2, DP: -2 } }, { text: "简单、真诚且略带沧桑的木吉他民谣", scores: { RF: 2, DP: 2 } }, { text: "充满合成器与未来感的电子乐", scores: { RF: -3, MC: 1 } }, { text: "随性流动、打破节拍的即兴爵士", scores: { HO: 3, SA: -1 } }] }    
+    ];    
+    
+    // ---------- 全局变量 ----------    
+    let currentQuestion = 0;    
+    let userScore = { IE: 0, SA: 0, MC: 0, HO: 0, DP: 0, RF: 0 };    
+    let radarChart = null;    
+    
+    function startTest() {    
+        document.getElementById('start-page').classList.add('hidden');    
+        document.getElementById('quiz-page').classList.remove('hidden');    
+        currentQuestion = 0;    
+        userScore = { IE: 0, SA: 0, MC: 0, HO: 0, DP: 0, RF: 0 };    
+        showQuestion();    
+    }    
+    
+    function showQuestion() {    
+        if (currentQuestion >= questions.length) {    
+            showResult();    
+            return;    
+        }    
+        const q = questions[currentQuestion];    
+        const qNum = (currentQuestion + 1).toString().padStart(2, '0');    
+        document.getElementById('progress-text').innerText = `[${qNum}/25]`;    
+        const percent = ((currentQuestion) / 25) * 100;    
+        document.getElementById('progress-bar').style.width = percent + '%';    
+        document.getElementById('question-text').innerText = q.q;    
+    
+        const container = document.getElementById('options-container');    
+        container.innerHTML = '';    
+        q.options.forEach(opt => {    
+            const btn = document.createElement('button');    
+            btn.className = 'option-btn';    
+            btn.innerText = opt.text;    
+            btn.onclick = () => selectOption(opt.scores);    
+            container.appendChild(btn);    
+        });    
+    }    
+    
+    function selectOption(scores) {    
+        for (let key in scores) {    
+            if (userScore.hasOwnProperty(key)) userScore[key] += scores[key];    
+        }    
+        currentQuestion++;    
+        showQuestion();    
+    }    
+    
+    function showResult() {    
+        document.getElementById('quiz-page').classList.add('hidden');    
+        document.getElementById('result-page').classList.remove('hidden');    
+    
+        let bestMatch = musicians[0];    
+        let minDistance = Infinity;    
+        musicians.forEach(m => {    
+            const dist = Math.sqrt(    
+                Math.pow(userScore.IE - m.coords.IE, 2) +    
+                Math.pow(userScore.SA - m.coords.SA, 2) +    
+                Math.pow(userScore.MC - m.coords.MC, 2) +    
+                Math.pow(userScore.HO - m.coords.HO, 2) +    
+                Math.pow(userScore.DP - m.coords.DP, 2) +    
+                Math.pow(userScore.RF - m.coords.RF, 2)    
+            );    
+            if (dist < minDistance) {    
+                minDistance = dist;    
+                bestMatch = m;    
+            }    
+        });    
+    
+        document.getElementById('match-name').innerText = bestMatch.name;    
+        document.getElementById('match-analysis').innerText = bestMatch.desc;    
+    
+        // 绘制雷达图    
+        const ctx = document.getElementById('radarChart').getContext('2d');    
+        if (radarChart) radarChart.destroy();    
+        radarChart = new Chart(ctx, {    
+            type: 'radar',    
+            data: {    
+                labels: ['IE', 'SA', 'MC', 'HO', 'DP', 'RF'],    
+                datasets: [    
+                    {    
+                        label: '你的六维人格',    
+                        data: [userScore.IE, userScore.SA, userScore.MC, userScore.HO, userScore.DP, userScore.RF],    
+                        backgroundColor: 'rgba(0, 240, 255, 0.25)',    
+                        borderColor: '#00f0ff',    
+                        borderWidth: 2,    
+                        pointBackgroundColor: '#ff0055',    
+                        pointBorderColor: '#fff',    
+                        pointRadius: 4    
+                    },    
+                    {    
+                        label: bestMatch.name,    
+                        data: [bestMatch.coords.IE, bestMatch.coords.SA, bestMatch.coords.MC, bestMatch.coords.HO, bestMatch.coords.DP, bestMatch.coords.RF],    
+                        backgroundColor: 'rgba(255, 0, 85, 0.2)',    
+                        borderColor: '#ff0055',    
+                        borderWidth: 2,    
+                        pointBackgroundColor: '#ffcc00',    
+                        pointBorderColor: '#fff',    
+                        pointRadius: 3,    
+                        borderDash: [5, 5]    
+                    }    
+                ]    
+            },    
+            options: {    
+                responsive: true,    
+                maintainAspectRatio: true,    
+                plugins: {    
+                    legend: { labels: { color: '#ccddff', font: { size: 10 } }, position: 'top' },    
+                    tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.raw}` } }    
+                },    
+                scales: { r: {    
+                    beginAtZero: false,    
+                    min: -15,    
+                    max: 15,    
+                    ticks: { stepSize: 5, color: '#88aaff', backdropColor: 'transparent' },    
+                    grid: { color: '#336', circular: true },    
+                    angleLines: { color: '#336' },    
+                    pointLabels: { color: '#00f0ff', font: { size: 11 } }    
+                } }    
+            }    
+        });    
+    }    
+    
+    function resetTest() {    
+        document.getElementById('result-page').classList.add('hidden');    
+        document.getElementById('start-page').classList.remove('hidden');    
+        if (radarChart) { radarChart.destroy(); radarChart = null; }    
+    }    
+</script>    
+</body>    
+</html>  
